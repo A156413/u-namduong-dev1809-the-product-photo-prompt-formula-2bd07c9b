@@ -21,6 +21,9 @@ def main() -> None:
     for slot in ("[PRODUCT", "[SURFACE]", "[BACKGROUND]", "[ANGLE", "[LENS", "[LIGHTING", "[SHADOW", "[PROP"):
         assert slot in ENTRY, f"missing slot {slot}"
     assert "EXAMPLE:" in ENTRY, "missing filled example"
+    # The example must demonstrate the formula, not just repeat its slots.
+    assert ENTRY.count("[") == 9, "formula should expose exactly nine fill-in slots"
+    assert ENTRY.split("EXAMPLE:", 1)[1].strip(), "filled example must not be empty"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as fh:
